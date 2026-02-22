@@ -8,7 +8,7 @@ import "@waline/client/style";
 
 import { Card, CardContent } from "@/components/ui/card";
 
-const serverURL = process.env.NEXT_PUBLIC_WALINE_SERVER_URL?.trim() ?? "";
+const serverURL = "https://api.zcservice.houlang.cloud/comment/93859e68991080cd2ac237c44066de53";
 
 export function WalineLiveDemo() {
   const pathname = usePathname();
@@ -24,9 +24,11 @@ export function WalineLiveDemo() {
     walineRef.current = init({
       el: containerRef.current,
       serverURL,
+      reaction: true,
       path: pathname,
       lang: "zh-CN",
       dark: "html.dark",
+      pageview: true
     });
 
     return () => {
@@ -48,6 +50,10 @@ export function WalineLiveDemo() {
                 : "min-h-[320px] rounded-lg bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:24px_24px] opacity-40"
             }
           />
+        </div><div id="article-info">
+
+          阅读量: <span className="waline-pageview-count" data-path='/' />
+
         </div>
       </CardContent>
     </Card>
