@@ -1,19 +1,6 @@
 import type { Metadata } from "next";
-import { Noto_Sans_SC, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
-
-const notoSansSC = Noto_Sans_SC({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
 
 export const metadata: Metadata = {
   title: "免费 Waline 评论后端托管 — ZeroCat",
@@ -159,9 +146,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={`${notoSansSC.variable} ${jetbrainsMono.variable} font-sans antialiased`}
-      >
+      <body className="font-sans antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

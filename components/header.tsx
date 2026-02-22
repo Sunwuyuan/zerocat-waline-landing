@@ -1,39 +1,39 @@
-import { MessageSquare, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { ArrowRight, MessageSquare } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
 
 const CTA_URL = "https://zerocat.dev/app/commentservice";
 
 export function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 backdrop-blur-xl bg-background/60">
+    <header className="fixed left-0 right-0 top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl">
       <nav
-        className="mx-auto max-w-6xl flex items-center justify-between px-6 h-16"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
         aria-label="主导航"
       >
-        <a href="/" className="flex items-center gap-2.5 group" aria-label="ZeroCat 首页">
-          <div className="size-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-            <MessageSquare className="size-4 text-primary" />
+        <Link href="/" className="group flex items-center gap-2.5" aria-label="ZeroCat 首页">
+          <div className="flex size-8 items-center justify-center rounded-lg border bg-muted/60 transition-colors group-hover:bg-muted">
+            <MessageSquare className="size-4" />
           </div>
-          <span className="font-bold text-sm tracking-tight">
-            <span className="text-foreground">ZeroCat</span>
-            <span className="text-muted-foreground font-normal mx-1">/</span>
-            <span className="text-primary">Waline</span>
-          </span>
-        </a>
+          <span className="text-sm font-semibold tracking-tight">ZeroCat / Waline</span>
+        </Link>
 
-        <div className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-          <a href="#features" className="hover:text-foreground transition-colors">
-            功能
+        <div className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
+          <a href="#comparison" className="transition-colors hover:text-foreground">
+            为什么选择托管
           </a>
-          <a href="#comparison" className="hover:text-foreground transition-colors">
-            对比
+          <a href="#features" className="transition-colors hover:text-foreground">
+            托管服务包含
           </a>
-          <a href="#steps" className="hover:text-foreground transition-colors">
+          <a href="#steps" className="transition-colors hover:text-foreground">
             使用流程
           </a>
-          <a href="#compatibility" className="hover:text-foreground transition-colors">
-            兼容性
+          <a href="#compatibility" className="transition-colors hover:text-foreground">
+            完全兼容
+          </a>
+          <a href="#demo" className="transition-colors hover:text-foreground">
+            试一试
           </a>
         </div>
 

@@ -5,6 +5,7 @@ import { Features } from "@/components/features";
 import { Steps } from "@/components/steps";
 import { Compatibility } from "@/components/compatibility";
 import { NoLockin } from "@/components/no-lockin";
+import { WalineExample } from "@/components/waline-example";
 import { CTA } from "@/components/cta";
 import { Footer } from "@/components/footer";
 
@@ -19,6 +20,7 @@ export default function Home() {
         <Steps />
         <Compatibility />
         <NoLockin />
+        <WalineExample />
         <CTA />
       </main>
       <Footer />
