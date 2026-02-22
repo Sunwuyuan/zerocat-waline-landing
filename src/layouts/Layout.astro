@@ -1,0 +1,163 @@
+---
+import '../styles/globals.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="Waline, 评论系统, 评论托管, 免费评论后端, Waline托管, 博客评论, 静态网站评论, serverURL, 评论区, 评论服务" />
+    <link rel="canonical" href={canonicalURL.href} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="ZeroCat Waline 托管" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ZeroCat Waline 托管",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "description": "免费的 Waline 评论后端托管服务，无需自建服务器，无需数据库配置，开箱即用。",
+      "url": "https://zerocat.dev/app/commentservice",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY",
+        "description": "免费使用"
+      },
+      "featureList": [
+        "托管后端实例",
+        "评论审核面板",
+        "反垃圾检测",
+        "多渠道通知",
+        "用户权限管理",
+        "多空间隔离"
+      ],
+      "provider": {
+        "@type": "Organization",
+        "name": "ZeroCat",
+        "url": "https://zerocat.dev"
+      }
+    })} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": title,
+      "description": description,
+      "url": canonicalURL.href,
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://zerocat.dev"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "评论托管",
+            "item": "https://zerocat.dev/app/commentservice"
+          }
+        ]
+      }
+    })} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "如何使用 ZeroCat Waline 托管服务",
+      "description": "三步完成 Waline 评论系统接入",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "创建评论空间",
+          "text": "填写空间名称，平台自动为你分配一个 Waline 后端实例和 serverURL。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "配置你的偏好",
+          "text": "在管理面板中设置审核模式、通知渠道、反垃圾规则等，按需开启。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "嵌入你的网站",
+          "text": "将 serverURL 填入 @waline/client 的配置中，评论区立即生效。"
+        }
+      ]
+    })} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Waline 托管服务是否免费？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是的，ZeroCat 提供完全免费的 Waline 后端托管服务，包含评论审核、反垃圾检测、多渠道通知等完整功能。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "是否支持迁移到自建服务器？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全支持。你的数据属于你自己，可以随时导出评论数据并导入到自建的 Waline 实例中，无缝切换，不丢失任何评论。没有供应商锁定。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "托管服务与 Waline 官方客户端兼容吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全兼容。托管后端提供标准的 Waline Server API，支持 @waline/client、Vue、React、Hexo、VuePress、Hugo 等所有兼容 Waline 协议的客户端。"
+          }
+        }
+      ]
+    })} />
+  </head>
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <slot />
+  </body>
+</html>

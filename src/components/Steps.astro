@@ -1,0 +1,85 @@
+---
+const CTA_URL = 'https://zerocat.dev/app/commentservice';
+
+const steps = [
+  {
+    number: '01',
+    title: '创建评论空间',
+    description: '填写空间名称，平台自动为你分配一个 Waline 后端实例和 serverURL。',
+    detail: '只需一个名称，后端即刻就绪',
+  },
+  {
+    number: '02',
+    title: '配置你的偏好',
+    description: '在管理面板中设置审核模式、通知渠道、反垃圾规则等，按需开启。',
+    detail: '可视化面板，灵活定制',
+  },
+  {
+    number: '03',
+    title: '嵌入你的网站',
+    description: '将 serverURL 填入 @waline/client 的配置中，评论区立即生效。',
+    detail: '一行配置，立即上线',
+  },
+];
+---
+
+<section id="steps" class="relative py-28 sm:py-36 overflow-hidden" aria-labelledby="steps-heading">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent"></div>
+    <div class="absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[400px] bg-gradient-to-l from-primary/[0.03] to-transparent rounded-full blur-[80px]"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-6">
+    <!-- Section Header -->
+    <div class="text-center mb-20" data-animate>
+      <span class="inline-block text-sm font-medium text-primary tracking-wide uppercase mb-4">使用流程</span>
+      <h2 id="steps-heading" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6">
+        三步完成接入
+      </h2>
+      <p class="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
+        从创建到上线，整个流程简洁明了。
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="relative max-w-3xl mx-auto">
+      <!-- Vertical line -->
+      <div class="absolute left-[27px] top-0 bottom-0 w-px bg-gradient-to-b from-primary/30 via-primary/10 to-transparent hidden sm:block" aria-hidden="true"></div>
+
+      <div class="space-y-8 sm:space-y-12">
+        {steps.map((step, i) => (
+          <div class="relative flex gap-6 sm:gap-8" data-animate data-delay={String(i + 1)}>
+            <!-- Step Number -->
+            <div class="flex-shrink-0 relative z-10">
+              <div class="w-14 h-14 rounded-2xl bg-card border border-primary/20 flex items-center justify-center shadow-lg shadow-primary/[0.05]">
+                <span class="font-display font-bold text-primary text-lg">{step.number}</span>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1 pb-2">
+              <div class="rounded-2xl border border-border/50 bg-card/30 p-6 sm:p-8 hover:border-border/80 transition-colors">
+                <span class="inline-block text-xs font-medium text-primary/70 tracking-wide uppercase mb-2">{step.detail}</span>
+                <h3 class="font-display font-semibold text-xl mb-3">{step.title}</h3>
+                <p class="text-muted-foreground leading-relaxed">{step.description}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Final CTA after steps -->
+      <div class="mt-12 text-center" data-animate data-delay="4">
+        <a
+          href={CTA_URL}
+          class="group inline-flex items-center gap-2.5 rounded-xl bg-primary/10 border border-primary/20 px-6 py-3 text-sm font-medium text-primary hover:bg-primary/20 transition-all"
+        >
+          立即开始三步接入
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-0.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

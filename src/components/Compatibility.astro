@@ -1,0 +1,63 @@
+---
+const platforms = [
+  { name: '@waline/client', type: '官方客户端' },
+  { name: 'Vue', type: '框架' },
+  { name: 'React', type: '框架' },
+  { name: 'HTML', type: '原生' },
+  { name: 'Hexo', type: '静态站' },
+  { name: 'VuePress', type: '文档站' },
+  { name: 'Hugo', type: '静态站' },
+  { name: 'Waline API', type: '接口' },
+];
+---
+
+<section id="compatibility" class="relative py-28 sm:py-36 overflow-hidden" aria-labelledby="compat-heading">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left: Content -->
+      <div data-animate="slide-left">
+        <span class="inline-block text-sm font-medium text-primary tracking-wide uppercase mb-4">完全兼容</span>
+        <h2 id="compat-heading" class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-6 leading-tight">
+          与 Waline 官方客户端<br />无缝对接
+        </h2>
+        <p class="text-muted-foreground text-lg leading-relaxed mb-8">
+          托管后端提供标准的 Waline Server API，你可以直接使用 <code class="text-sm font-mono bg-muted/50 px-1.5 py-0.5 rounded">@waline/client</code> 或任何兼容 Waline 协议的客户端。已有 Waline 站点迁移过来也很简单，只需替换 <code class="text-sm font-mono bg-muted/50 px-1.5 py-0.5 rounded">serverURL</code> 即可。
+        </p>
+
+        <!-- Code snippet -->
+        <div class="rounded-xl border border-border/60 bg-card/50 overflow-hidden">
+          <div class="flex items-center gap-2 px-4 py-2.5 border-b border-border/40 bg-muted/20">
+            <span class="text-xs font-mono text-muted-foreground/60">迁移只需一步</span>
+          </div>
+          <pre class="px-5 py-4 text-sm leading-relaxed overflow-x-auto"><code class="font-mono"><span class="text-muted-foreground/50">// 替换 serverURL 即可完成迁移</span>
+<span class="text-emerald-400">Waline</span><span class="text-muted-foreground/60">.init(&#123;</span>
+  <span class="text-sky-300">el</span><span class="text-muted-foreground/60">:</span> <span class="text-amber-300">'#waline'</span><span class="text-muted-foreground/60">,</span>
+  <span class="text-muted-foreground/40 line-through">serverURL: 'https://old-server.example.com'</span>
+  <span class="text-sky-300">serverURL</span><span class="text-muted-foreground/60">:</span> <span class="text-primary">'https://your-space.zerocat.dev'</span>
+<span class="text-muted-foreground/60">&#125;)</span></code></pre>
+        </div>
+      </div>
+
+      <!-- Right: Platforms -->
+      <div data-animate="slide-right" data-delay="2">
+        <div class="grid grid-cols-2 gap-3.5">
+          {platforms.map((platform, i) => (
+            <div
+              class="group relative rounded-xl border border-border/50 bg-card/30 p-5 hover:border-primary/30 hover:bg-card/60 transition-all duration-300"
+            >
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-muted-foreground/60 uppercase tracking-wide">{platform.type}</span>
+                <div class="w-2 h-2 rounded-full bg-primary/40 group-hover:bg-primary transition-colors"></div>
+              </div>
+              <span class="font-display font-semibold text-[0.938rem]">{platform.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

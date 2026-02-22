@@ -1,0 +1,57 @@
+---
+---
+
+<section class="relative py-20 sm:py-28" aria-labelledby="no-lockin-heading">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-4xl px-6">
+    <div class="relative rounded-2xl border border-border/60 bg-card/30 backdrop-blur-sm p-10 sm:p-14 overflow-hidden" data-animate="scale">
+      <!-- Background decoration -->
+      <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary/[0.04] to-transparent rounded-full blur-[60px] pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative flex flex-col sm:flex-row gap-8 items-start">
+        <!-- Icon -->
+        <div class="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-primary">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M12 12h.01"/>
+            <path d="M17 12h.01"/>
+            <path d="M7 12h.01"/>
+          </svg>
+        </div>
+
+        <!-- Content -->
+        <div>
+          <h2 id="no-lockin-heading" class="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-4">
+            没有供应商锁定
+          </h2>
+          <p class="text-muted-foreground text-lg leading-relaxed mb-4">
+            你的数据完全属于你，可以随时导出评论数据。如果未来需要迁移到自建服务器，只需导出数据并导入到你自己的 Waline 实例中，无缝切换，不丢失任何评论。
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-1.5 text-sm text-muted-foreground/80">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              完整数据导出
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-sm text-muted-foreground/80">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              标准 Waline 格式
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-sm text-muted-foreground/80">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              无缝迁移
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

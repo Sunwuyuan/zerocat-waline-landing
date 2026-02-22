@@ -1,0 +1,100 @@
+---
+const features = [
+  {
+    title: '托管后端',
+    description: '每个评论空间对应一个独立的 Waline 后端实例，提供标准 serverURL，直接用于客户端配置。',
+    icon: 'cloud',
+    accent: 'emerald',
+  },
+  {
+    title: '评论审核',
+    description: '内置评论审核面板，支持按状态筛选、关键词搜索，快速处理待审核和垃圾评论。',
+    icon: 'shield-check',
+    accent: 'sky',
+  },
+  {
+    title: '反垃圾 & 验证码',
+    description: '集成 Akismet 反垃圾检测，支持 Cloudflare Turnstile 和 Google reCAPTCHA 人机验证。',
+    icon: 'scan',
+    accent: 'violet',
+  },
+  {
+    title: '多渠道通知',
+    description: '新评论推送至邮件、微信、Telegram、Discord、飞书等，灵活配置通知策略。',
+    icon: 'bell',
+    accent: 'amber',
+  },
+  {
+    title: '用户与权限',
+    description: '管理员、审核员、访客、封禁用户等角色体系，通过平台账号统一登录管理。',
+    icon: 'users',
+    accent: 'rose',
+  },
+  {
+    title: '多空间隔离',
+    description: '为不同站点创建独立空间，每个空间拥有独立配置、域名绑定和用户数据。',
+    icon: 'layers',
+    accent: 'teal',
+  },
+];
+
+const iconPaths: Record<string, string> = {
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  'shield-check': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+};
+
+const accentMap: Record<string, { bg: string; border: string; text: string; glow: string }> = {
+  emerald: { bg: 'bg-emerald-500/10', border: 'border-emerald-500/20', text: 'text-emerald-400', glow: 'from-emerald-500/5' },
+  sky: { bg: 'bg-sky-500/10', border: 'border-sky-500/20', text: 'text-sky-400', glow: 'from-sky-500/5' },
+  violet: { bg: 'bg-violet-500/10', border: 'border-violet-500/20', text: 'text-violet-400', glow: 'from-violet-500/5' },
+  amber: { bg: 'bg-amber-500/10', border: 'border-amber-500/20', text: 'text-amber-400', glow: 'from-amber-500/5' },
+  rose: { bg: 'bg-rose-500/10', border: 'border-rose-500/20', text: 'text-rose-400', glow: 'from-rose-500/5' },
+  teal: { bg: 'bg-teal-500/10', border: 'border-teal-500/20', text: 'text-teal-400', glow: 'from-teal-500/5' },
+};
+---
+
+<section id="features" class="relative py-28 sm:py-36" aria-labelledby="features-heading">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-border to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-6">
+    <!-- Section Header -->
+    <div class="text-center mb-20" data-animate>
+      <span class="inline-block text-sm font-medium text-primary tracking-wide uppercase mb-4">托管服务包含</span>
+      <h2 id="features-heading" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6">
+        开箱即用的完整后端
+      </h2>
+      <p class="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
+        创建空间即获得全部功能，无需额外配置。
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {features.map((feature, i) => {
+        const a = accentMap[feature.accent];
+        return (
+          <article
+            class="group relative rounded-2xl border border-border/50 bg-card/30 backdrop-blur-sm p-7 lg:p-8 hover:border-border transition-all duration-500 hover:bg-card/60"
+            data-animate
+            data-delay={String(i + 1)}
+          >
+            <div class={`absolute inset-0 rounded-2xl bg-gradient-to-b ${a.glow} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}></div>
+            <div class="relative">
+              <div class={`w-11 h-11 rounded-xl ${a.bg} border ${a.border} flex items-center justify-center mb-5`}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class={a.text} set:html={iconPaths[feature.icon]} />
+              </div>
+              <h3 class="font-display font-semibold text-lg mb-2.5">{feature.title}</h3>
+              <p class="text-muted-foreground text-[0.938rem] leading-relaxed">{feature.description}</p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
