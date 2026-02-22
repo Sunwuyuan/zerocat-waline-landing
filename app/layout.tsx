@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "免费 Waline 评论后端托管 — ZeroCat",
     description:
-      "免费托管完整的 Waline 评论后端，无需自建服务器，无需数据库配置。支持评论审核、反垃圾检测、多渠道通知，完全兼容 Waline 官方客户端。",
+      "免费托管完整的 Waline 评论后端，由 ZeroCat 提供，无需自建服务器，无需数据库配置。支持评论审核、反垃圾检测、多渠道通知，完全兼容 Waline 官方客户端。",
     locale: "zh_CN",
     siteName: "ZeroCat Waline 托管",
   },
@@ -30,10 +30,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "免费 Waline 评论后端托管 — ZeroCat",
     description:
-      "免费托管完整的 Waline 评论后端，无需自建服务器，无需数据库配置。支持评论审核、反垃圾检测、多渠道通知，完全兼容 Waline 官方客户端。",
+      "免费托管完整的 Waline 评论后端，由 ZeroCat 提供，无需自建服务器，无需数据库配置。",
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: "/favicon.png",
   },
 };
 
