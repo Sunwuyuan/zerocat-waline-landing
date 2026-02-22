@@ -8,7 +8,7 @@ import "@waline/client/style";
 
 import { Card, CardContent } from "@/components/ui/card";
 
-const serverURL = "https://api.zcservice.houlang.cloud/comment/93859e68991080cd2ac237c44066de53";
+const serverURL = "https://api.zcservice.houlang.cloud/comment/8c01a8aa24654a97f2e54b965a8b7ff1";
 
 export function WalineLiveDemo() {
   const pathname = usePathname();
